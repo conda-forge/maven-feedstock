@@ -18,6 +18,8 @@ requirements:
     - openjdk
   run:
     - openjdk
+    - __unix  # [unix]
+    - __win   # [win]
 
 test:
   commands:
