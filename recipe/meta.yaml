@@ -10,19 +10,21 @@ source:
     sha256: 40351e9095938b69a391ff47018530491926be9cd4692cef394c27f26c28982b
 
 build:
-  number: 0
+  number: 1
+  noarch: generic
 
 requirements:
   build:
-    - {{ stdlib('c') }}
     - openjdk
   run:
     - openjdk
+    - __linux  # [linux]
+    - __osx    # [osx]
+    - __win    # [win]
 
 test:
   commands:
-    # This test segfaults qemu on ppc64le
-    - mvn -v  # [not ppc64le]
+    - mvn -v
 
 about:
   home: https://maven.apache.org
