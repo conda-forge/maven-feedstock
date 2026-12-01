@@ -11,18 +11,17 @@ source:
 
 build:
   number: 0
+  noarch: generic
 
 requirements:
   build:
-    - {{ stdlib('c') }}
     - openjdk
   run:
     - openjdk
 
 test:
   commands:
-    # This test segfaults qemu on ppc64le
-    - mvn -v  # [not ppc64le]
+    - mvn -v
 
 about:
   home: https://maven.apache.org
