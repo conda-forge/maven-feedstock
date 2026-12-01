@@ -7,7 +7,10 @@ conda_build:
 test: native_and_emulated
 noarch_platforms:
   - linux_64
+  - osx_arm64
   - win_64
 linter:
   skip:
     - lint_noarch_selectors
+provider:
+  osx_arm64: default
